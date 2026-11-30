@@ -277,18 +277,16 @@
           title:'Your Style is your Identity',
           description:'Build a wardrobe that feels authentic and effortless.',
           points:['Easy Styling','Personal Guidance'],
-          videoUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/view',
-          embedUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/preview?start=1&t=19s',
-          clip:'Suggested preview · 0:19–0:29',
+          videoSrc:'assets/lms/previews/style-identity-excerpt.mp4',
+          clip:'Video preview · 0:19–0:29',
           thumbnail:'assets/lms/previews/style-identity.jpg'
         },
         {
           title:'Understand your Body Shape',
           description:'Learn which silhouettes and fits complement you best.',
           points:['Body Analysis','Right Fit'],
-          videoUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/view',
-          embedUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/preview?start=1&t=15s',
-          clip:'Suggested preview · 0:15–0:37',
+          videoSrc:'assets/lms/previews/body-shape-excerpt.mp4',
+          clip:'Video preview · 0:15–0:37',
           thumbnail:'assets/lms/previews/body-shape.jpg'
         }
       ];
@@ -306,17 +304,23 @@
           const play=el('span','lms-preview-cover-play','▶');
           play.setAttribute('aria-hidden','true');
           cover.append(thumbnail,play);
+          const video=el('video','lms-preview-real-video');
+          video.controls=true;
+          video.playsInline=true;
+          video.preload='none';
+          video.hidden=true;
+          video.poster=preview.thumbnail;
+          video.setAttribute('aria-label',preview.title+' video preview, '+preview.clip);
+          const source=el('source');
+          source.src=preview.videoSrc;
+          source.type='video/mp4';
+          video.append(source,document.createTextNode('Your browser does not support HTML video.'));
           cover.addEventListener('click',()=>{
-            const frame=el('iframe');
-            frame.src=preview.embedUrl;
-            frame.title=preview.title+' video preview';
-            frame.allow='autoplay; encrypted-media; picture-in-picture';
-            frame.allowFullscreen=true;
-            frame.loading='lazy';
-            frame.referrerPolicy='strict-origin-when-cross-origin';
-            visual.replaceChildren(frame);
+            cover.remove();
+            video.hidden=false;
+            video.play().catch(()=>{});
           },{once:true});
-          visual.append(cover);
+          visual.append(video,cover);
           const copy=el('div','lms-preview-copy');
           copy.append(el('span','lms-eyebrow','IMAGE STYLING · LESSON '+(i+1)),el('h3','',preview.title),el('p','',preview.description),el('div','lms-preview-tags'));
           copy.querySelector('.lms-preview-tags').append(...preview.points.map(text=>el('span','',text)));
