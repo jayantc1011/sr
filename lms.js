@@ -278,7 +278,7 @@
           description:'Build a wardrobe that feels authentic and effortless.',
           points:['Easy Styling','Personal Guidance'],
           videoUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/view',
-          embedUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/preview',
+          embedUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/preview?start=1&t=19s',
           clip:'Suggested preview · 0:19–0:29',
           thumbnail:'assets/lms/previews/style-identity.jpg'
         },
@@ -287,7 +287,7 @@
           description:'Learn which silhouettes and fits complement you best.',
           points:['Body Analysis','Right Fit'],
           videoUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/view',
-          embedUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/preview',
+          embedUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/preview?start=1&t=15s',
           clip:'Suggested preview · 0:15–0:37',
           thumbnail:'assets/lms/previews/body-shape.jpg'
         }
@@ -321,12 +321,7 @@
           copy.append(el('span','lms-eyebrow','IMAGE STYLING · LESSON '+(i+1)),el('h3','',preview.title),el('p','',preview.description),el('div','lms-preview-tags'));
           copy.querySelector('.lms-preview-tags').append(...preview.points.map(text=>el('span','',text)));
           const clip=el('p','lms-preview-clip',preview.clip);
-          const link=el('a','lms-asset-link lms-asset-primary','Watch lesson on Google Drive');
-          link.href=preview.videoUrl;
-          link.target='_blank';
-          link.rel='noopener noreferrer';
-          link.setAttribute('aria-label','Open '+preview.title+' lesson video in Google Drive. '+preview.clip);
-          copy.append(clip,link);
+          copy.append(clip);
           card.append(visual,copy);
           return card;
         }));
