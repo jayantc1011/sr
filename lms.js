@@ -279,7 +279,7 @@
           points:['Easy Styling','Personal Guidance'],
           videoUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/view',
           clip:'Suggested preview · 0:19–0:29',
-          thumbnail:'assets/canva/style/slide-01.jpg'
+          thumbnail:'assets/lms/previews/style-identity.jpg'
         },
         {
           title:'Understand your Body Shape',
@@ -287,7 +287,7 @@
           points:['Body Analysis','Right Fit'],
           videoUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/view',
           clip:'Suggested preview · 0:15–0:37',
-          thumbnail:'assets/canva/style/slide-02.jpg'
+          thumbnail:'assets/lms/previews/body-shape.jpg'
         }
       ];
       if(previewGrid){
