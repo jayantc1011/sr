@@ -278,6 +278,7 @@
           description:'Build a wardrobe that feels authentic and effortless.',
           points:['Easy Styling','Personal Guidance'],
           videoUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/view',
+          embedUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/preview',
           clip:'Suggested preview · 0:19–0:29',
           thumbnail:'assets/lms/previews/style-identity.jpg'
         },
@@ -286,6 +287,7 @@
           description:'Learn which silhouettes and fits complement you best.',
           points:['Body Analysis','Right Fit'],
           videoUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/view',
+          embedUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/preview',
           clip:'Suggested preview · 0:15–0:37',
           thumbnail:'assets/lms/previews/body-shape.jpg'
         }
@@ -294,11 +296,27 @@
         previewGrid.replaceChildren(...previews.map((preview,i)=>{
           const card=el('article','lms-preview-card');
           const visual=el('div','lms-preview-portrait');
+          const cover=el('button','lms-preview-cover');
+          cover.type='button';
+          cover.setAttribute('aria-label','Play '+preview.title+' video preview');
           const thumbnail=el('img');
           thumbnail.src=preview.thumbnail;
-          thumbnail.alt='Image Styling lesson preview: '+preview.title;
+          thumbnail.alt='';
           thumbnail.loading='lazy';
-          visual.append(thumbnail);
+          const play=el('span','lms-preview-cover-play','▶');
+          play.setAttribute('aria-hidden','true');
+          cover.append(thumbnail,play);
+          cover.addEventListener('click',()=>{
+            const frame=el('iframe');
+            frame.src=preview.embedUrl;
+            frame.title=preview.title+' video preview';
+            frame.allow='autoplay; encrypted-media; picture-in-picture';
+            frame.allowFullscreen=true;
+            frame.loading='lazy';
+            frame.referrerPolicy='strict-origin-when-cross-origin';
+            visual.replaceChildren(frame);
+          },{once:true});
+          visual.append(cover);
           const copy=el('div','lms-preview-copy');
           copy.append(el('span','lms-eyebrow','IMAGE STYLING · LESSON '+(i+1)),el('h3','',preview.title),el('p','',preview.description),el('div','lms-preview-tags'));
           copy.querySelector('.lms-preview-tags').append(...preview.points.map(text=>el('span','',text)));
