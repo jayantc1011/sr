@@ -273,22 +273,42 @@
       if(previewHeading)previewHeading.innerHTML='A Glimpse Into Your <em>Learning Experience</em>';
       if(previewDescription)previewDescription.textContent='Explore select lesson previews to experience the practical value of the course.';
       const previews=[
-        {title:'Color, Cut & Fit',description:'Explore flattering color palettes, outfit proportions and fit to make more confident style choices.'},
-        {title:'Build a Versatile Capsule Wardrobe',description:'Preview how a 30-piece wardrobe can bring together practical outfits for different occasions.'}
+        {
+          title:'Your Style is your Identity',
+          description:'Build a wardrobe that feels authentic and effortless.',
+          points:['Easy Styling','Personal Guidance'],
+          videoUrl:'https://drive.google.com/file/d/1hfWWnettOjUaIZF77RmI4m4EnscBWYaG/view',
+          clip:'Suggested preview · 0:19–0:29',
+          thumbnail:'assets/canva/style/slide-01.jpg'
+        },
+        {
+          title:'Understand your Body Shape',
+          description:'Learn which silhouettes and fits complement you best.',
+          points:['Body Analysis','Right Fit'],
+          videoUrl:'https://drive.google.com/file/d/16LHPfcufY1IhV3-FREV6apP7h02TAhwY/view',
+          clip:'Suggested preview · 0:15–0:37',
+          thumbnail:'assets/canva/style/slide-02.jpg'
+        }
       ];
       if(previewGrid){
         previewGrid.replaceChildren(...previews.map((preview,i)=>{
           const card=el('article','lms-preview-card');
           const visual=el('div','lms-preview-portrait');
           const thumbnail=el('img');
-          thumbnail.src='assets/lms/previews/'+(i===0?'speak-confidently-thumbnail.jpg':'confident-smile-thumbnail.jpg');
-          thumbnail.alt=i===0?'Speakathon communication course preview thumbnail':'Communication course confidence preview thumbnail';
+          thumbnail.src=preview.thumbnail;
+          thumbnail.alt='Image Styling lesson preview: '+preview.title;
           thumbnail.loading='lazy';
           visual.append(thumbnail);
           const copy=el('div','lms-preview-copy');
-          copy.append(el('span','lms-eyebrow','POWER DRESSING / STYLING'),el('h3','',preview.title),el('p','',preview.description),el('div','lms-preview-tags'));
-          const tags=i===0?['Color Analysis','Right Fit']:['Clear guidance','Practical Tips'];
-          copy.querySelector('.lms-preview-tags').append(...tags.map(text=>el('span','',text)));
+          copy.append(el('span','lms-eyebrow','IMAGE STYLING · LESSON '+(i+1)),el('h3','',preview.title),el('p','',preview.description),el('div','lms-preview-tags'));
+          copy.querySelector('.lms-preview-tags').append(...preview.points.map(text=>el('span','',text)));
+          const clip=el('p','lms-preview-clip',preview.clip);
+          const link=el('a','lms-asset-link lms-asset-primary','Watch lesson on Google Drive');
+          link.href=preview.videoUrl;
+          link.target='_blank';
+          link.rel='noopener noreferrer';
+          link.setAttribute('aria-label','Open '+preview.title+' lesson video in Google Drive. '+preview.clip);
+          copy.append(clip,link);
           card.append(visual,copy);
           return card;
         }));
