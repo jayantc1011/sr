@@ -120,6 +120,13 @@
     if(!course)return;
     const certificateSection=$('#lms-certificate');
     if(certificateSection)certificateSection.hidden=!['speakathon','power-dressing'].includes(slug);
+    const certificatePreview=certificateSection?.querySelector('.lms-certificate-preview img');
+    if(certificatePreview&&slug==='speakathon'){
+      certificatePreview.src='assets/lms/certificates/communication-skills-gopi.jpg';
+      certificatePreview.alt='Completed Communication Skills certificate awarded to Gopi Agarwal';
+      certificatePreview.width=800;
+      certificatePreview.height=566;
+    }
     document.title=course.title+' | Shalini Rathod Academy';
     const canonicalUrl=new URL('lms-course.html?course='+encodeURIComponent(slug),window.location.href).href;
     const courseImagePath=slug==='power-dressing'?'assets/services/power-dressing-cover.webp':(slug==='power-bundle'||slug==='dining-etiquette')?'assets/services/course-bundle.webp':'assets/services/communication-workshop.webp';
@@ -256,10 +263,10 @@
         certificateImage.hidden=false;
         const certificateImg=certificateImage.querySelector('img');
         if(certificateImg){
-          certificateImg.src='assets/lms/power-dressing-certificate.png';
-          certificateImg.alt='Power Dressing / Styling certificate of completion from Shalini Rathod Academy';
-          certificateImg.width=1483;
-          certificateImg.height=1061;
+          certificateImg.src='assets/lms/certificates/image-styling-gopi.jpg';
+          certificateImg.alt='Completed Image Styling certificate awarded to Gopi Agarwal';
+          certificateImg.width=800;
+          certificateImg.height=566;
         }
         const certificateGrid=certificateSection.querySelector('.lms-certificate-grid');
         if(certificateGrid)certificateGrid.style.gridTemplateColumns='';
